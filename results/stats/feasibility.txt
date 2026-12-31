@@ -1,0 +1,4 @@
+=== P3-dual primal-dual feasibility (method=scout_v2) ===
+  time-avg MSE violation = 2.093e-03  tail-slope = +3.21e-05  (bounded/decaying: NO)
+  dual mu: max=7.410e-01 final=3.680e-01  (bounded: YES)
+  => feasibility / bounded-violation supported: NO

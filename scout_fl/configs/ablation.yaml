@@ -1,0 +1,43 @@
+# Component-wise ablation config for SCOUT-FL.
+experiment: scout_ablation
+seed: 0
+seeds: [0, 1, 2, 3, 4]
+output_dir: outputs
+
+network:
+  num_clients: 100
+  budget: 10
+  num_targets: 3
+  num_regions: 9
+  area_size: [100.0, 100.0]
+
+objectives:
+  alpha_learning: 1.0
+  lambda_sense: 1.0
+  lambda_coverage: 0.5
+  lambda_fairness: 0.3
+
+constraints:
+  mse_agg_max: 1.0e-3
+  dual_lr: 0.5
+  dual_normalized: true
+  dual_v_max: 2.0
+  penalty_mode: marginal
+  safeguard: false
+
+selection:
+  methods: [scout_v2, scout_greedy,
+            scout_no_learn, scout_no_sense, scout_no_cov,
+            scout_no_fair, scout_learn_sense_only, scout_no_mse]
+
+fl:
+  enabled: true
+  dataset: cifar10
+  model: small_cnn
+  rounds: 150
+  local_epochs: 1
+  batch_size: 64
+  lr: 0.05
+  non_iid: spatial
+  dirichlet_alpha: 0.3
+  probe_mode: full

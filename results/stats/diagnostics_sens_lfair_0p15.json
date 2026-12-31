@@ -1,0 +1,27 @@
+{
+  "scout_v2": {
+    "seeds": 5,
+    "acc_final": 49.9,
+    "acc_std": 4.45,
+    "acc_peak": 53.01,
+    "crb_final": 0.06198,
+    "crb_coupled_final": 0.71339,
+    "mse_mean": 0.0013146,
+    "violation_rate_pct": 21.87,
+    "dual_mean": 0.3655,
+    "dual_max": 1.0,
+    "dual_final": 0.5307,
+    "safeguard_rate_pct": 0.0,
+    "reselect_swaps_mean": 0.0,
+    "grad_bias_rel_mean": 0.7868,
+    "cover_radius_mean": 2.539,
+    "tx_backoff_mean": 0.2362,
+    "probe_ms": 78.42,
+    "probe_kb": 9992.58,
+    "probe_comm_ms": 16948.38,
+    "select_ms": 44.27,
+    "train_ms": 68.76,
+    "agg_ms": 13.13,
+    "round_latency_ms": 1654.3
+  }
+}

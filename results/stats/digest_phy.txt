@@ -1,0 +1,29 @@
+  [digest] tccn_phy: 945 of 945 units complete
+  operating point                   units  best acc           method
+  B_wireless_bandwidth=1000000.0       35     53.9%         SCOUT-FL
+  B_wireless_bandwidth=2000000.0       35     54.8%         SCOUT-FL
+  B_wireless_bandwidth=250000.0        35     56.4%  SCOUT-FL dagger
+  B_wireless_bandwidth=4000000.0       35     55.6%  SCOUT-FL dagger
+  B_wireless_bandwidth=500000.0        35     56.4%  SCOUT-FL dagger
+  B_wireless_coherence=1               35     53.9%         SCOUT-FL
+  B_wireless_coherence=150             35     53.9%         SCOUT-FL
+  B_wireless_coherence=25              35     52.6%   CollabSenseFed
+  B_wireless_coherence=5               35     54.1%   CollabSenseFed
+  B_wireless_interference=-100         35     54.9%  SCOUT-FL dagger
+  B_wireless_interference=-105         35     52.7%         SCOUT-FL
+  B_wireless_interference=-110         35     55.2%         SCOUT-FL
+  B_wireless_interference=-115         35     55.3%  SCOUT-FL dagger
+  B_wireless_interference=-120         35     53.9%   CollabSenseFed
+  B_wireless_interference=None         35     53.9%         SCOUT-FL
+  C_sensing_clutter=0.0                35     53.9%         SCOUT-FL
+  C_sensing_clutter=0.5                35     55.3%  SCOUT-FL dagger
+  C_sensing_clutter=1.0                35     55.3%         SCOUT-FL
+  C_sensing_clutter=10.0               35     54.4%         SCOUT-FL
+  C_sensing_clutter=2.0                35     55.0%  SCOUT-FL dagger
+  C_sensing_clutter=5.0                35     53.8%         SCOUT-FL
+  C_sensing_echo_leakage=0.0           35     53.9%         SCOUT-FL
+  C_sensing_echo_leakage=0.001         35     53.9%         SCOUT-FL
+  C_sensing_echo_leakage=0.005         35     53.9%         SCOUT-FL
+  C_sensing_echo_leakage=0.01          35     53.9%         SCOUT-FL
+  C_sensing_echo_leakage=0.05          35     53.9%         SCOUT-FL
+  C_sensing_echo_leakage=0.1           35     53.9%         SCOUT-FL

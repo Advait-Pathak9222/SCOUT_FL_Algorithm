@@ -1,0 +1,27 @@
+  [digest] tccn_campaign: 1125 of 1125 units complete
+  operating point                   units  best acc           method
+  A_datasets=cifar10                   45     56.0%      OTA-FL-ISCC
+  A_datasets=cifar100                  45     25.1%      OTA-FL-ISCC
+  A_datasets=emnist                    45     79.1%      OTA-FL-ISCC
+  A_datasets=fashion_mnist             45     86.6%  SCOUT-FL dagger
+  A_datasets=uci_har                   45     94.5%   Fixed-Weighted
+  A_learning_noniid=0.1                45     59.4%      OTA-FL-ISCC
+  A_learning_noniid=0.3                45     56.0%      OTA-FL-ISCC
+  A_learning_noniid=0.5                45     55.4%         SCOUT-FL
+  A_learning_partition=iid             45     58.2%      OTA-FL-ISCC
+  A_learning_partition=spatial         45     56.0%      OTA-FL-ISCC
+  B_wireless_channel=rayleigh          45     57.6%         SCOUT-FL
+  B_wireless_channel=rician            45     56.0%      OTA-FL-ISCC
+  B_wireless_snr=-10                   45     56.2%  SCOUT-FL dagger
+  B_wireless_snr=-15                   45     56.0%      OTA-FL-ISCC
+  B_wireless_snr=-20                   45     55.8%  SCOUT-FL dagger
+  B_wireless_snr=-25                   45     52.8%   CollabSenseFed
+  B_wireless_snr=-30                   45     55.3%  SCOUT-FL dagger
+  B_wireless_snr=-35                   45     52.4%  SCOUT-FL dagger
+  B_wireless_snr=0                     45     55.3%      OTA-FL-ISCC
+  C_sensing_kangle=0.02                45     56.0%         SCOUT-FL
+  C_sensing_kangle=0.05                45     56.0%      OTA-FL-ISCC
+  C_sensing_kangle=0.1                 45     56.0%      OTA-FL-ISCC
+  C_sensing_targets=2                  45     55.2%      OTA-FL-ISCC
+  C_sensing_targets=3                  45     56.0%      OTA-FL-ISCC
+  C_sensing_targets=5                  45     55.6%         SCOUT-FL

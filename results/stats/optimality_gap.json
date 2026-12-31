@@ -1,0 +1,59 @@
+{
+  "N": 14,
+  "K": 4,
+  "M": 3,
+  "num_subsets": 1001,
+  "eps_quantile": 0.25,
+  "empty_set_max_abs": 0.0,
+  "bound_1_minus_1_over_e": 0.6321,
+  "regimes": {
+    "mu=0": {
+      "mu": 0.0,
+      "trials": 50,
+      "greedy_ratio_mean": 0.9977,
+      "greedy_ratio_min": 0.9798,
+      "greedy_feas_rate": 0.74,
+      "safeguard_ratio_mean": 0.9977,
+      "safeguard_ratio_min": 0.9798,
+      "safeguard_feas_rate": 0.76,
+      "safeguard_triggers": 1,
+      "exceeds_1_minus_1_over_e": true
+    },
+    "mu=0.25": {
+      "mu": 0.25,
+      "trials": 50,
+      "greedy_ratio_mean": 0.9959,
+      "greedy_ratio_min": 0.9182,
+      "greedy_feas_rate": 0.96,
+      "safeguard_ratio_mean": 0.996,
+      "safeguard_ratio_min": 0.9182,
+      "safeguard_feas_rate": 0.96,
+      "safeguard_triggers": 1,
+      "exceeds_1_minus_1_over_e": true
+    },
+    "mu=1": {
+      "mu": 1.0,
+      "trials": 50,
+      "greedy_ratio_mean": 0.9938,
+      "greedy_ratio_min": 0.8332,
+      "greedy_feas_rate": 0.98,
+      "safeguard_ratio_mean": 0.9939,
+      "safeguard_ratio_min": 0.8332,
+      "safeguard_feas_rate": 0.98,
+      "safeguard_triggers": 1,
+      "exceeds_1_minus_1_over_e": true
+    },
+    "mu=3": {
+      "mu": 3.0,
+      "trials": 50,
+      "greedy_ratio_mean": 0.9893,
+      "greedy_ratio_min": 0.6057,
+      "greedy_feas_rate": 0.98,
+      "safeguard_ratio_mean": 0.9894,
+      "safeguard_ratio_min": 0.6057,
+      "safeguard_feas_rate": 0.98,
+      "safeguard_triggers": 1,
+      "exceeds_1_minus_1_over_e": false
+    }
+  }
+}

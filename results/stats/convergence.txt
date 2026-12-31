@@ -1,0 +1,6 @@
+=== P6 convergence-bound validation (per-round descent regression) ===
+  transitions: 10430   R^2 = 0.003
+  beta(grad_sq) = +2.4944e-02  p=4.34e-09  (predicted > 0: YES)
+  beta(agg_mse) = -2.7441e-03  p=0.518  (predicted < 0: YES)
+  => descent bound experimentally supported: YES
+  (more gradient signal -> more descent; more AirComp MSE -> less descent.)

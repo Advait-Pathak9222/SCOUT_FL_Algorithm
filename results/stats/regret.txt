@@ -1,0 +1,4 @@
+=== P7 online-regret validation (alpha-regret vs offline greedy oracle) ===
+      cucb: R(T)=194.02  R(T)/T=0.6467  log-log p=0.275  (sublinear: YES)
+    random: R(T)=3021.21  R(T)/T=10.0707  log-log p=0.993  (sublinear: NO)
+  => CUCB sublinear regret (P7) supported: YES  (random control should be ~linear, p~1).

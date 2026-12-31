@@ -1,0 +1,103 @@
+{
+ "tag": "tccn_main",
+ "point": null,
+ "methods": [
+  "asaad",
+  "collabsensefed",
+  "comm_only",
+  "crb_only",
+  "fed_iscc",
+  "fedavg_iscc",
+  "fedsgd_iscc",
+  "fixed_weighted",
+  "iscc_air_feel",
+  "ota_fl_iscc",
+  "scout_greedy",
+  "scout_v2",
+  "sensing_native",
+  "sensing_only"
+ ],
+ "reference": "comm_only",
+ "overlap_with_channel_only": {
+  "iscc_air_feel": {
+   "mean": 0.7775,
+   "std": 0.075,
+   "seeds": 5
+  },
+  "fedavg_iscc": {
+   "mean": 0.6882,
+   "std": 0.0601,
+   "seeds": 5
+  },
+  "fedsgd_iscc": {
+   "mean": 0.6882,
+   "std": 0.0601,
+   "seeds": 5
+  },
+  "fed_iscc": {
+   "mean": 0.4401,
+   "std": 0.1826,
+   "seeds": 5
+  },
+  "sensing_only": {
+   "mean": 0.2223,
+   "std": 0.0675,
+   "seeds": 5
+  },
+  "asaad": {
+   "mean": 0.1934,
+   "std": 0.083,
+   "seeds": 5
+  },
+  "crb_only": {
+   "mean": 0.1809,
+   "std": 0.0776,
+   "seeds": 5
+  },
+  "scout_greedy": {
+   "mean": 0.1694,
+   "std": 0.0384,
+   "seeds": 5
+  },
+  "scout_v2": {
+   "mean": 0.1598,
+   "std": 0.0416,
+   "seeds": 5
+  },
+  "fixed_weighted": {
+   "mean": 0.1584,
+   "std": 0.0303,
+   "seeds": 5
+  },
+  "sensing_native": {
+   "mean": 0.1515,
+   "std": 0.0415,
+   "seeds": 5
+  },
+  "collabsensefed": {
+   "mean": 0.1495,
+   "std": 0.0408,
+   "seeds": 5
+  },
+  "ota_fl_iscc": {
+   "mean": 0.0527,
+   "std": 0.0093,
+   "seeds": 5
+  }
+ },
+ "duplicate_selectors": [
+  {
+   "a": "fedavg_iscc",
+   "b": "fedsgd_iscc",
+   "jaccard": 1.0
+  }
+ ],
+ "n_methods": 14,
+ "n_distinct_selectors": 13,
+ "identical_groups": [
+  [
+   "fedavg_iscc",
+   "fedsgd_iscc"
+  ]
+ ]
+}
