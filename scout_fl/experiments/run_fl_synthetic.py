@@ -512,7 +512,8 @@ def run_one(method, cfg, scn, g, client_datasets, x_test, y_test,
         if method in _SCOUT_V2_FAMILY and aircomp_on and mse_eps is not None:
             # dual ascent on the realized violation; under dual_normalized the constraint is
             # mse/eps <= 1, so the update sees an O(1) violation and eta needs no rescaling.
-            # Optional dual_v_max clips extreme fading-outlier spikes (matching Prop. 4 (P1)).
+            # Optional dual_v_max clips extreme fading-outlier spikes (motivated by Prop. 5 (P1);
+            # clipping prevents instability but does not by itself bound the unclipped mean).
             if dual_norm:
                 _realized = float(mse) / max(float(mse_eps), 1e-30)
                 if dual_v_max is not None:

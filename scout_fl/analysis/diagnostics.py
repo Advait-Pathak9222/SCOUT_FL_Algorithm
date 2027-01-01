@@ -104,7 +104,7 @@ def main() -> None:
     if not res:
         raise SystemExit(f"no complete runs found under {args.runs_root}/{args.tag}")
     print(f"\n=== Diagnostics: {args.runs_root}/{args.tag} ===")
-    print(f"{'method':18s} {'acc':>6s} {'crb':>7s} {'crb_c':>7s} {'viol%':>6s} {'mu_fin':>7s} {'bias':>6s} {'p_KB':>8s} {'p_ms':>7s} {'s_ms':>6s}")
+    print(f"{'method':18s} {'acc':>6s} {'crb':>7s} {'crb_c':>7s} {'viol%':>6s} {'mu_fin':>7s} {'bias':>6s} {'p_KiB':>8s} {'p_ms':>7s} {'s_ms':>6s}")
     for m, v in res.items():
         print(f"{m:18s} {v['acc_final']:6.2f} {v['crb_final']:7.4f} {v['crb_coupled_final']:7.4f} "
               f"{v['violation_rate_pct']:6.1f} {v['dual_final']:7.3f} {v['grad_bias_rel_mean']:6.3f} "

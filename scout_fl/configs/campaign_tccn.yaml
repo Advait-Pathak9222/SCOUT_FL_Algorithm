@@ -95,11 +95,11 @@ constraints:
   infeasible_policy: relax_and_log
   dual_lr: 0.5
   dual_normalized: true          # the dual sees MSE/eps - 1, so the step needs no rescaling
-  dual_v_max: 2.0                # clip extreme outlier fading spikes (matches Prop. 5 (P1))
+  dual_v_max: 2.0                # clip extreme outlier fading spikes (motivated by Prop. 5 (P1))
   penalty_mode: marginal         # exact marginal change of mu * [MSE(S)/eps - 1]_+
   safeguard: false               # off by default (prevents replacing S^g with comm_only);
-                                 # evaluated separately as an ablation in Stage 2
-  reselect_deep_fade: false      # optional bottleneck-client swap (evaluated in Stage 2)
+                                 # evaluated separately as an ablation
+  reselect_deep_fade: false      # optional bottleneck-client swap (evaluated as an ablation)
   reselect_max_swaps: 2
 
 aircomp:
