@@ -1,0 +1,7 @@
+config,acc_final_mean_pct,acc_final_sd_sample_pct,crb_fin_mean,crb_coup_fin_mean,viol_pct,probe_bytes_per_round,probe_kib_per_round,probe_airtime_ms,probe_compute_ms
+probe_full,51.0,3.0465,0.06866,0.57502,21.07,10232400.0,9992.5781,16948.376,78.569
+probe_last_layer,50.66,5.2827,0.06515,0.7969,22.4,8197200.0,8005.0781,13577.384,78.038
+probe_sketch_256,49.725,4.4684,0.06554,0.81483,22.13,103600.0,101.1719,171.597,76.658
+probe_sketch_128,49.835,3.958,0.06738,0.39885,21.33,52400.0,51.1719,86.792,76.492
+probe_sketch128_every5,50.435,3.1708,0.06734,1.36006,22.93,11440.0,11.1719,19.008,15.937
+probe_sketch128_every10,51.395,4.3115,0.06645,0.70272,22.4,6320.0,6.1719,10.522,8.334

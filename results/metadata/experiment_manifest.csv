@@ -1,0 +1,11 @@
+artifact,source,script,output,notes
+Table I (setup),scout_fl/configs/campaign_tccn.yaml,manual,manuscript_clean.tex,Nominal physical-layer and FL parameters
+Table II (main 14-method),"tccn_main (70 JSONs, 5 seeds)",analysis/reproduce_main_table.py,results/summaries/nominal_results.csv,Sample SD (ddof=1); pooled median r_med and crb_coup_med
+Table III (OFAT paired & Pareto),tccn_campaign (1125 JSONs -> 16 distinct feasible),analysis/reproduce_pareto_analysis.py,results/summaries/pareto_results.csv; statistical_comparisons.csv,Primary n=16 distinct feasible; n=22 campaign-weighted retained for sensitivity
+Table IV (cross-dataset),tccn_campaign/A_datasets=* (5 datasets),analysis/reproduce_pareto_analysis.py,results/summaries/distinct_configurations.csv,"Final (peak) acc %, sample SD in text, CRB, viol %"
+Table V (ablation & probing),"tccn_ablation, tccn_reselect, tccn_safeguard, probe_*",analysis/reproduce_main_table.py,results/summaries/probing_results.csv,KiB = 1024 B; unrounded payload ratio 1619.05x
+Fig. 3 (performance & Pareto),tccn_main; tccn_campaign (16/19 distinct),analysis/reproduce_pareto_analysis.py,results/summaries/pareto_results.csv,Coupled Pareto % (n=16); threshold win share (n=19)
+Fig. 4 (dual & radar coupling),tccn_main; adapt_eps; eps_*; tccn_phy,analysis/reproduce_mse_diagnostics.py,results/summaries/mse_diagnostics.csv; physical_layer_results.csv,Includes xi and c_clut sweeps
+Fig. 5 (PHY sweeps & CRB),tccn_phy (945 JSONs -> 23 distinct),analysis/reproduce_statistics.py,results/summaries/physical_layer_results.csv,5 nominal aliases deduplicated
+"Fig. 6 (ablations, probing, audit, scale)",tccn_ablation; sens_*; probe_*; optimality_gap.json; scalability.json,analysis/reproduce_statistics.py,results/summaries/probing_results.csv; results/stats/*.json,"Small-N audit 50 trials, single-thread CPU scaling"
+Legacy results/stats/gap_pareto.json,Pre-deduplication 25-entry campaign,legacy archive,results/stats/gap_pareto.json,Retained for provenance only; contains 7 nominal aliases
