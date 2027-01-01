@@ -106,8 +106,9 @@ def build_scenario(cfg, rng) -> Scenario:
     # physical.tx_power_dbm then moves the sensing axis as well as the communication axis.
     _phys, _sens = cfg.get("physical", {}) or {}, cfg.get("sensing", {})
     _sense_model = str(_sens.get("model", "reference_snr")).lower()
-    _clutter_r = float(_sens.get("clutter_ratio", 0.0))
-    _si_r = float(_sens.get("si_ratio", 0.0))
+    # Keep the selection reference SNR free of clutter and self-interference so
+    # apply_echo_coupling / realized_sensing_crb apply clutter_ratio and si_ratio
+    # exactly once in the coupled denominator (fixes historical double-application).
     if _sense_model == "bistatic_physical" and _phys.get("enabled"):
         from scout_fl.sim.link_budget import dbm_to_watt, thermal_noise_power_w
         from scout_fl.sim.sensing import bistatic_physical_snr
@@ -122,13 +123,13 @@ def build_scenario(cfg, rng) -> Scenario:
             tx_gain_dbi=float(_sens.get("tx_gain_dbi", 0.0)),
             rx_gain_dbi=float(_sens.get("rx_gain_dbi", 10.0)),
             proc_gain_db=float(_sens.get("proc_gain_db", 15.0)),
-            clutter_w=_clutter_r * _sig2, si_w=_si_r * _sig2)
+            clutter_w=0.0, si_w=0.0)
     else:
         _tx = _phys.get("tx_power_dbm") if (_phys.get("enabled") and _sens.get("ref_tx_power_dbm") is not None) else None
         snr = sensing_snr(geom, cfg.sensing.ref_snr_db, cfg.sensing.pathloss_exponent,
                           rcs=rcs, ref_distance=cfg.sensing.ref_distance,
                           tx_power_dbm=_tx, ref_tx_power_dbm=_sens.get("ref_tx_power_dbm"),
-                          clutter_ratio=_clutter_r, si_ratio=_si_r)
+                          clutter_ratio=0.0, si_ratio=0.0)
     k_range = float(cfg.sensing.k_range)
     if _sens.get("scale_k_range_with_bandwidth", False):
         from scout_fl.sim.sensing import bandwidth_range_scale

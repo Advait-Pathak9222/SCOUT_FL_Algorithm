@@ -12,13 +12,15 @@ Two base models are supported:
        SNR_{k,m} = P_k * G_t * G_r * lambda_c^2 * RCS_m * G_proc
                    / ((4*pi)^3 * r_{k,m}^2 * r_{m,BS}^2 * (sigma2 + I_clutter + I_SI))
 
-On top of either base model, ``apply_echo_coupling`` applies the genuine
-AirComp--ISAC physical-layer couplings:
+On top of either clutter-/SI-free full-power reference model, ``apply_echo_coupling``
+applies the AirComp--ISAC couplings exactly once in the coupled SINR denominator:
   * AirComp precoder power backoff: non-bottleneck clients transmit at
     ``P_k^tx(S) = alpha_k(S) * P_k^max <= P_k^max`` to stay aligned.
   * Imperfect echo separation across concurrent clients: residual
     cross-correlation / SIC leakage ``xi * sum_{j in S \\ {k}} SNR_eff_{j,m}``.
   * Clutter and residual full-duplex self-interference ratios relative to thermal noise.
+Keep ``clutter_ratio=0, si_ratio=0`` (and ``clutter_w=0, si_w=0``) when building
+a reference SNR passed to ``apply_echo_coupling`` / ``realized_sensing_crb``.
 """
 from __future__ import annotations
 

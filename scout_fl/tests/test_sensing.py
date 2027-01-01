@@ -195,3 +195,122 @@ def test_safeguard_and_deep_fade_reselect():
     new_sel, swaps = deep_fade_reselect(util, sel, 8, mse_fn=mse_fn, mse_eps=0.1,
                                         bottleneck_fn=bottleneck, max_swaps=2)
     assert 3 not in new_sel and swaps >= 1 and mse_fn(new_sel) <= 0.1
+
+
+def _synthetic_scenario_cfg(clutter_ratio: float = 0.0, si_ratio: float = 0.0,
+                            sense_model: str = "reference_snr"):
+    from scout_fl.utils.config import Config
+    return Config({
+        "network": {"num_clients": 3, "num_targets": 1, "num_regions": 2, "area_size": [100.0, 100.0]},
+        "geometry": {
+            "source": "synthetic", "layout": "random", "random_clients": False, "random_targets": False,
+            "clients": [[20.0, 50.0], [50.0, 20.0], [80.0, 50.0]],
+            "targets": [[50.0, 50.0]],
+            "bs_position": [50.0, 50.0],
+        },
+        "sensing": {
+            "model": sense_model, "rcs_mean": 1.0, "rcs_std": 0.0,
+            "ref_snr_db": 20.0, "ref_tx_power_dbm": -15.0, "ref_distance": 10.0,
+            "pathloss_exponent": 2.0, "k_range": 1.0, "k_angle": 0.05,
+            "prior_fim": 1e-3, "clutter_ratio": clutter_ratio, "si_ratio": si_ratio,
+        },
+        "physical": {"enabled": True, "tx_power_dbm": -15.0, "carrier_ghz": 3.5,
+                     "noise_figure_db": 7.0, "temperature_k": 290.0},
+        "aircomp": {"bandwidth": 1.0e6},
+        "coverage": {"sensing_range": 20.0},
+    })
+
+
+def test_maintained_reference_free_of_clutter_and_applied_once():
+    """Single full-power contribution with clutter_ratio=1, xi=0 halves coupled information
+    while leaving the selection reference SNR and FIM completely unchanged."""
+    from scout_fl.experiments.run_synthetic import build_scenario
+    from scout_fl.sim.fim import realized_sensing_crb
+    from scout_fl.sim.sensing import apply_echo_coupling
+
+    scn_zero = build_scenario(_synthetic_scenario_cfg(clutter_ratio=0.0, si_ratio=0.0), np.random.default_rng(0))
+    scn_clut = build_scenario(_synthetic_scenario_cfg(clutter_ratio=1.0, si_ratio=0.0), np.random.default_rng(0))
+    assert np.allclose(scn_clut.snr, scn_zero.snr, rtol=1e-12, atol=1e-12)
+    assert np.allclose(scn_clut.fim, scn_zero.fim, rtol=1e-12, atol=1e-12)
+
+    sinr_clean = apply_echo_coupling(scn_clut.snr, [0], tx_power_factors=np.array([1.0]),
+                                     echo_leakage=0.0, clutter_ratio=0.0, si_ratio=0.0)
+    sinr_clut = apply_echo_coupling(scn_clut.snr, [0], tx_power_factors=np.array([1.0]),
+                                    echo_leakage=0.0, clutter_ratio=1.0, si_ratio=0.0)
+    assert np.allclose(sinr_clut, 0.5 * sinr_clean, rtol=1e-12, atol=1e-12)
+
+    # Verify single-target coupled FIM information (J_m - J_0) halves exactly.
+    sub_geom = {"u": scn_clut.geom["u"][[0]], "v": scn_clut.geom["v"][[0]], "range": scn_clut.geom["range"][[0]]}
+    info_ref = per_client_target_fim(sub_geom, scn_clut.snr[[0]], 1.0, 0.05).sum(axis=0)
+    info_clut = per_client_target_fim(sub_geom, sinr_clut, 1.0, 0.05).sum(axis=0)
+    assert np.allclose(info_clut, 0.5 * info_ref, rtol=1e-12, atol=1e-12)
+
+    # Same contract holds for bistatic_physical model.
+    scn_bz = build_scenario(_synthetic_scenario_cfg(clutter_ratio=0.0, si_ratio=0.0, sense_model="bistatic_physical"),
+                            np.random.default_rng(0))
+    scn_bc = build_scenario(_synthetic_scenario_cfg(clutter_ratio=1.0, si_ratio=0.5, sense_model="bistatic_physical"),
+                            np.random.default_rng(0))
+    assert np.allclose(scn_bc.snr, scn_bz.snr, rtol=1e-12, atol=1e-12)
+    sinr_bc = apply_echo_coupling(scn_bc.snr, [0], tx_power_factors=np.array([1.0]),
+                                  echo_leakage=0.0, clutter_ratio=1.0, si_ratio=0.5)
+    assert np.allclose(sinr_bc, scn_bz.snr[[0]] / 2.5, rtol=1e-12, atol=1e-12)
+
+    # Coupled CRB increases strictly under clutter when information halves.
+    crb_clean, _ = realized_sensing_crb(scn_clut.geom, scn_clut.snr, [0], 1.0, 0.05, scn_clut.j0,
+                                        tx_power_factors=np.array([1.0]), clutter_ratio=0.0, si_ratio=0.0)
+    crb_clut, _ = realized_sensing_crb(scn_clut.geom, scn_clut.snr, [0], 1.0, 0.05, scn_clut.j0,
+                                       tx_power_factors=np.array([1.0]), clutter_ratio=1.0, si_ratio=0.0)
+    assert crb_clut > crb_clean
+
+
+def test_echo_coupling_equality_without_losses():
+    """With unit backoff and zero leakage/clutter/SI, realized CRB equals the reference exactly."""
+    from scout_fl.experiments.run_synthetic import build_scenario
+    from scout_fl.sim.fim import realized_sensing_crb
+    from scout_fl.sim.sensing import apply_echo_coupling
+
+    scn = build_scenario(_synthetic_scenario_cfg(0.0, 0.0), np.random.default_rng(0))
+    sel = [0, 1, 2]
+    util = SensingUtility(scn.fim, scn.j0, scn.w)
+    sinr = apply_echo_coupling(scn.snr, sel, tx_power_factors=np.ones(len(sel)),
+                               echo_leakage=0.0, clutter_ratio=0.0, si_ratio=0.0)
+    assert np.allclose(sinr, scn.snr[sel], rtol=1e-12, atol=1e-12)
+    crb_c, ld_c = realized_sensing_crb(scn.geom, scn.snr, sel, 1.0, 0.05, scn.j0, scn.w,
+                                       tx_power_factors=np.ones(len(sel)),
+                                       echo_leakage=0.0, clutter_ratio=0.0, si_ratio=0.0)
+    assert np.isclose(crb_c, float((scn.w * util.crb(sel)).sum()), rtol=1e-12, atol=1e-12)
+    assert np.isclose(ld_c, float(util.value(sel)), rtol=1e-12, atol=1e-12)
+
+
+def test_echo_coupling_monotone_in_leakage_at_fixed_powers():
+    """At fixed transmit-power factors, increasing leakage strictly lowers SINR and raises CRB."""
+    from scout_fl.experiments.run_synthetic import build_scenario
+    from scout_fl.sim.fim import realized_sensing_crb
+    from scout_fl.sim.sensing import apply_echo_coupling
+
+    scn = build_scenario(_synthetic_scenario_cfg(0.0, 0.0), np.random.default_rng(0))
+    sel = [0, 1, 2]
+    alpha = np.array([1.0, 0.5, 0.25])
+    xis = [0.0, 0.001, 0.01, 0.05, 0.1]
+    sinrs = [apply_echo_coupling(scn.snr, sel, tx_power_factors=alpha, echo_leakage=xi) for xi in xis]
+    crbs = [realized_sensing_crb(scn.geom, scn.snr, sel, 1.0, 0.05, scn.j0, scn.w,
+                                 tx_power_factors=alpha, echo_leakage=xi)[0] for xi in xis]
+    for i in range(len(xis) - 1):
+        assert np.all(sinrs[i + 1] < sinrs[i])
+        assert crbs[i + 1] > crbs[i]
+
+
+def test_zero_clutter_computations_unchanged():
+    """Zero-clutter, zero-SI reference SNR and coupled CRB match the archived formula identically."""
+    from scout_fl.experiments.run_synthetic import build_scenario
+    from scout_fl.sim.fim import realized_sensing_crb
+
+    scn = build_scenario(_synthetic_scenario_cfg(0.0, 0.0), np.random.default_rng(0))
+    d = scn.geom["range"]
+    expected_snr = 10.0 ** ((20.0 + (-15.0) + 15.0) / 10.0) * 1.0 * (10.0 / np.clip(d, 10.0, None)) ** 2
+    assert np.allclose(scn.snr, expected_snr, rtol=1e-12, atol=1e-12)
+    crb_old, ld_old = realized_sensing_crb(scn.geom, expected_snr, [0, 1], 1.0, 0.05, scn.j0, scn.w)
+    crb_new, ld_new = realized_sensing_crb(scn.geom, scn.snr, [0, 1], 1.0, 0.05, scn.j0, scn.w,
+                                           clutter_ratio=0.0, si_ratio=0.0)
+    assert np.isclose(crb_new, crb_old, rtol=1e-12, atol=1e-12)
+    assert np.isclose(ld_new, ld_old, rtol=1e-12, atol=1e-12)

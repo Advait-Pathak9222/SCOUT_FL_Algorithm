@@ -1,0 +1,28 @@
+campaign,sweep_label,traj_hash,canonical_label,historical_distinct_rep_23,analysis_included,current_distinct_rep_18,exclusion_reason
+tccn_phy,B_wireless_bandwidth=1000000.0,ea730bdee4dd,B_wireless_bandwidth=1000000.0,1,1,1,
+tccn_phy,B_wireless_bandwidth=2000000.0,aabfd07d27f7,B_wireless_bandwidth=2000000.0,1,1,1,
+tccn_phy,B_wireless_bandwidth=250000.0,49afab3cb92f,B_wireless_bandwidth=250000.0,1,1,1,
+tccn_phy,B_wireless_bandwidth=4000000.0,30bed3e00387,B_wireless_bandwidth=4000000.0,1,1,1,
+tccn_phy,B_wireless_bandwidth=500000.0,d02819b0d484,B_wireless_bandwidth=500000.0,1,1,1,
+tccn_phy,B_wireless_coherence=1,ea730bdee4dd,B_wireless_bandwidth=1000000.0,0,1,0,Included in 21-entry retained sweep; duplicate nominal alias of B_wireless_bandwidth=1000000.0 (counted once in 18-config aggregate)
+tccn_phy,B_wireless_coherence=150,dde5f9be6626,B_wireless_coherence=150,1,1,1,
+tccn_phy,B_wireless_coherence=25,b58294d42039,B_wireless_coherence=25,1,1,1,
+tccn_phy,B_wireless_coherence=5,8e351fee38df,B_wireless_coherence=5,1,1,1,
+tccn_phy,B_wireless_interference=-100,7a778538e885,B_wireless_interference=-100,1,1,1,
+tccn_phy,B_wireless_interference=-105,fdd1dc0e756d,B_wireless_interference=-105,1,1,1,
+tccn_phy,B_wireless_interference=-110,1f8c61a2267f,B_wireless_interference=-110,1,1,1,
+tccn_phy,B_wireless_interference=-115,7a52246a7a34,B_wireless_interference=-115,1,1,1,
+tccn_phy,B_wireless_interference=-120,9ac4f284a5de,B_wireless_interference=-120,1,1,1,
+tccn_phy,B_wireless_interference=None,ea730bdee4dd,B_wireless_bandwidth=1000000.0,0,1,0,Included in 21-entry retained sweep; duplicate nominal alias of B_wireless_bandwidth=1000000.0 (counted once in 18-config aggregate)
+tccn_phy,C_sensing_clutter=0.0,ea730bdee4dd,B_wireless_bandwidth=1000000.0,0,0,0,Excluded with all C_sensing_clutter= entries for consistent sweep removal; also an exact zero-clutter alias of B_wireless_bandwidth=1000000.0 (retained)
+tccn_phy,C_sensing_clutter=0.5,4d43bc6dc375,C_sensing_clutter=0.5,1,0,0,Excluded: archived simulator (commit e371816) applied nonzero clutter_ratio twice (once in sensing_snr/bistatic_physical_snr and again in apply_echo_coupling)
+tccn_phy,C_sensing_clutter=1.0,199d3f3a6f69,C_sensing_clutter=1.0,1,0,0,Excluded: archived simulator (commit e371816) applied nonzero clutter_ratio twice (once in sensing_snr/bistatic_physical_snr and again in apply_echo_coupling)
+tccn_phy,C_sensing_clutter=10.0,ff984e96bd45,C_sensing_clutter=10.0,1,0,0,Excluded: archived simulator (commit e371816) applied nonzero clutter_ratio twice (once in sensing_snr/bistatic_physical_snr and again in apply_echo_coupling)
+tccn_phy,C_sensing_clutter=2.0,077a505470a6,C_sensing_clutter=2.0,1,0,0,Excluded: archived simulator (commit e371816) applied nonzero clutter_ratio twice (once in sensing_snr/bistatic_physical_snr and again in apply_echo_coupling)
+tccn_phy,C_sensing_clutter=5.0,fcae2273aaa7,C_sensing_clutter=5.0,1,0,0,Excluded: archived simulator (commit e371816) applied nonzero clutter_ratio twice (once in sensing_snr/bistatic_physical_snr and again in apply_echo_coupling)
+tccn_phy,C_sensing_echo_leakage=0.0,ea730bdee4dd,B_wireless_bandwidth=1000000.0,0,1,0,Included in 21-entry retained sweep; duplicate nominal alias of B_wireless_bandwidth=1000000.0 (counted once in 18-config aggregate)
+tccn_phy,C_sensing_echo_leakage=0.001,cc0c20e904b4,C_sensing_echo_leakage=0.001,1,1,1,
+tccn_phy,C_sensing_echo_leakage=0.005,315c5a90e335,C_sensing_echo_leakage=0.005,1,1,1,
+tccn_phy,C_sensing_echo_leakage=0.01,836d0ab646f2,C_sensing_echo_leakage=0.01,1,1,1,
+tccn_phy,C_sensing_echo_leakage=0.05,b37da8ac40f5,C_sensing_echo_leakage=0.05,1,1,1,
+tccn_phy,C_sensing_echo_leakage=0.1,dfa1864f40a0,C_sensing_echo_leakage=0.1,1,1,1,

@@ -79,7 +79,8 @@ def realized_sensing_crb(geom: dict[str, Any], base_snr: np.ndarray, selected,
                          si_ratio: float = 0.0) -> tuple[float, float]:
     """Compute realized (weighted_crb, weighted_logdet_gain) for ``selected``.
 
-    Unlike the idealized additive full-power FIM cache, this accounts for:
+    Expects ``base_snr`` to be the clutter- and SI-free full-power reference SNR;
+    unlike the idealized additive full-power FIM cache, this applies once:
       * AirComp precoder transmit-power backoff (``tx_power_factors``),
       * imperfect echo separation / cross-client interference (``echo_leakage``),
       * clutter and residual self-interference (``clutter_ratio``, ``si_ratio``).
